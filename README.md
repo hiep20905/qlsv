@@ -41,5 +41,5 @@ và `SMTP_PASS` (App Password 16 ký tự), chọn repo này, rồi khởi độ
 ## Làm lại dữ liệu từ đầu (Codespaces / Docker)
 
 ```bash
-mysql -h db -u qlsv -pqlsv123 < database.sql
+mysql -h 127.0.0.1 -u qlsv -pqlsv123 < database.sql
 ```

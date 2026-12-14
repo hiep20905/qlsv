@@ -7,14 +7,16 @@ services:
       - ../..:/workspaces:cached
       # Thư mục code, gắn thêm ở đường dẫn cố định cho web server
       - ..:/srv/qlsv:cached
+    # Dùng chung mạng với container db (giống mẫu chính thức của Dev Containers):
+    # cần cho việc chuyển tiếp cổng 8000 của Codespaces. Vì chung mạng nên CSDL ở 127.0.0.1.
+    network_mode: service:db
     # Web server là tiến trình chính của container: luôn chạy, tự bật lại nếu bị tắt.
-    # Nghe [::] (cả IPv6 lẫn IPv4) vì Codespaces chuyển tiếp cổng qua IPv6 (::1);
-    # máy không có IPv6 thì [::] lỗi ngay và lùi về 0.0.0.0.
+    # Nghe [::] (cả IPv6 lẫn IPv4); máy không có IPv6 thì lùi về 0.0.0.0.
     command: >
       bash -c "while true; do php -S [::]:8000 -t /srv/qlsv >> /tmp/php-server.log 2>&1 || php -S 0.0.0.0:8000 -t /srv/qlsv >> /tmp/php-server.log 2>&1; sleep 2; done"
     environment:
       XDEBUG_MODE: "off"
-      DB_HOST: db
+      DB_HOST: 127.0.0.1
       DB_PORT: 3306
       DB_USER: qlsv
       DB_PASS: qlsv123
