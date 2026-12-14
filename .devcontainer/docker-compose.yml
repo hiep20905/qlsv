@@ -1,0 +1,32 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ../..:/workspaces:cached
+    command: sleep infinity
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: qlsv
+      DB_PASS: qlsv123
+      DB_NAME: qlsv_db
+    depends_on:
+      - db
+
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: qlsv_db
+      MARIADB_USER: qlsv
+      MARIADB_PASSWORD: qlsv123
+    volumes:
+      # Lần chạy đầu tiên MariaDB tự import file này (dữ liệu mẫu)
+      - ../database.sql:/docker-entrypoint-initdb.d/01-database.sql:ro
+      - db-data:/var/lib/mysql
+
+volumes:
+  db-data:

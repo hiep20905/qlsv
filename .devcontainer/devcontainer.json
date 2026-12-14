@@ -1,0 +1,16 @@
+{
+  "name": "QLSV (PHP 8.2 + MariaDB)",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "Web QLSV", "onAutoForward": "openBrowser" }
+  },
+  "postStartCommand": "setsid nohup php -S 0.0.0.0:8000 > /tmp/php-server.log 2>&1 &",
+  "customizations": {
+    "vscode": {
+      "extensions": ["bmewburn.vscode-intelephense-client"]
+    }
+  }
+}
