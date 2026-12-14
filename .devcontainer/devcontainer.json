@@ -7,7 +7,6 @@
   "portsAttributes": {
     "8000": { "label": "Web QLSV", "onAutoForward": "openBrowser" }
   },
-  "postStartCommand": "setsid nohup php -S 0.0.0.0:8000 > /tmp/php-server.log 2>&1 &",
   "customizations": {
     "vscode": {
       "extensions": ["bmewburn.vscode-intelephense-client"]

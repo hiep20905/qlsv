@@ -5,8 +5,13 @@ services:
       dockerfile: Dockerfile
     volumes:
       - ../..:/workspaces:cached
-    command: sleep infinity
+      # Thư mục code, gắn thêm ở đường dẫn cố định cho web server
+      - ..:/srv/qlsv:cached
+    # Web server là tiến trình chính của container: luôn chạy, tự bật lại nếu bị tắt
+    command: >
+      bash -c "while true; do php -S 0.0.0.0:8000 -t /srv/qlsv >> /tmp/php-server.log 2>&1; sleep 2; done"
     environment:
+      XDEBUG_MODE: "off"
       DB_HOST: db
       DB_PORT: 3306
       DB_USER: qlsv

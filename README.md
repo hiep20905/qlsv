@@ -12,11 +12,8 @@ Tài khoản mẫu: `admin` / `admin123` · sinh viên `SV001`..`SV007` / `12345
 Muốn mở bằng VS Code trên máy thay vì trình duyệt: cài extension **GitHub Codespaces**,
 rồi `Ctrl+Shift+P` → *Codespaces: Connect to Codespace*.
 
-Nếu trang không mở được, chạy lại web server trong terminal:
-
-```bash
-php -S 0.0.0.0:8000
-```
+Web server tự chạy cùng container (log ở `/tmp/php-server.log`).
+Nếu báo lỗi 502: đợi thêm vài giây rồi tải lại; vẫn lỗi thì `Ctrl+Shift+P` → *Codespaces: Rebuild Container*.
 
 ## Cách 2: Chạy bằng VS Code + Docker trên máy
 
