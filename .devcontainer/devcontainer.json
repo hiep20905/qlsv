@@ -3,10 +3,13 @@
   "dockerComposeFile": "docker-compose.yml",
   "service": "app",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
-  "forwardPorts": [8000],
+  // Không dùng "forwardPorts": với docker-compose, Codespaces chuyển tiếp cổng khai báo
+  // ở đó sai chỗ (lỗi 502). Server bật trong terminal thì Codespaces tự phát hiện và
+  // chuyển tiếp đúng, nên bật web server bằng postAttachCommand.
   "portsAttributes": {
-    "8000": { "label": "Web QLSV", "onAutoForward": "openBrowser" }
+    "8080": { "label": "Web QLSV", "onAutoForward": "openBrowser" }
   },
+  "postAttachCommand": "php -S 0.0.0.0:8080 -t ${containerWorkspaceFolder}",
   "customizations": {
     "vscode": {
       "extensions": ["bmewburn.vscode-intelephense-client"]
